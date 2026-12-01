@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playcrate CRM</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="mark">PC</div>
+      <div class="brand">Playcrate</div>
+      <p class="brand-note">Wholesale desk for the toy line. Holiday 2026.</p>
+      <nav class="nav" id="nav">
+        <button type="button" data-nav="dashboard" class="active">Desk</button>
+        <button type="button" data-nav="clients">Clients</button>
+        <button type="button" data-nav="pipeline">Pipeline</button>
+        <button type="button" data-nav="deals">Deals</button>
+        <button type="button" data-nav="sales">Sales</button>
+        <button type="button" data-nav="catalog">Catalog</button>
+      </nav>
+      <div class="side-foot">
+        <p>Hot buys this season. Warm stays in conversation. Cold has gone quiet.</p>
+        <a href="/docs">API docs</a>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="eyebrow" id="eyebrow">Desk</p>
+          <h1 id="title">Morning book</h1>
+        </div>
+        <div id="top-actions"></div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+  <div id="modal" class="modal hidden" aria-hidden="true"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

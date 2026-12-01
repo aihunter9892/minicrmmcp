@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "playcrate-crm": {
+      "command": "F:\\MCP_intuit_Nov_2026\\Lab 5\\.venv\\Scripts\\python.exe",
+      "args": ["F:\\MCP_intuit_Nov_2026\\Lab 5\\mcp_server.py"]
+    }
+  }
+}

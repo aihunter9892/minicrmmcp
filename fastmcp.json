@@ -1,0 +1,9 @@
+{
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt"
+  },
+  "deployment": {
+    "cwd": "."
+  }
+}
