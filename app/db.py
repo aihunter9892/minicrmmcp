@@ -1,6 +1,7 @@
-"""SQLite connection for the Playcrate CRM."""
+"""Database connection for the Playcrate CRM."""
 
 import os
+import tempfile
 from collections.abc import Generator
 from pathlib import Path
 
@@ -8,18 +9,30 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-DB_PATH = Path(os.environ.get("PLAYCRATE_DB", DATA_DIR / "playcrate.db"))
-DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+def _writable_sqlite_path() -> Path:
+    """Horizon mounts /app read-only. Fall back to a temp dir when data/ cannot be created."""
+    override = os.environ.get("PLAYCRATE_DB", "").strip()
+    candidates = [Path(override)] if override else [BASE_DIR / "data" / "playcrate.db"]
+    if not override:
+        candidates.append(Path(tempfile.gettempdir()) / "playcrate" / "playcrate.db")
+    last_error: OSError | None = None
+    for path in candidates:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+        except OSError as exc:
+            last_error = exc
+            continue
+        return path
+    raise last_error or OSError("No writable directory for the SQLite database.")
 
 
 def _engine_url() -> tuple[str, dict]:
-    """Postgres when DATABASE_URL is set. Horizon's disk is ephemeral, so cloud deploys need this."""
+    """Postgres when DATABASE_URL is set. Otherwise SQLite on a writable path."""
     url = os.environ.get("DATABASE_URL", "").strip()
     if not url:
-        return f"sqlite:///{DB_PATH.as_posix()}", {"check_same_thread": False}
+        return f"sqlite:///{_writable_sqlite_path().as_posix()}", {"check_same_thread": False}
     if url.startswith("postgres://"):
         url = "postgresql+psycopg://" + url.removeprefix("postgres://")
     elif url.startswith("postgresql://") and "+" not in url.split("://", 1)[0]:
